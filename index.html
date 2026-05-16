@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Mayumi 🖤</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=UnifrakturCook:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:
+    radial-gradient(circle at center,#120012 0%,#050505 70%);
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* 🌫️ NIEBLA */
+body::before{
+    content:"";
+    position:absolute;
+    width:250%;
+    height:250%;
+    background:
+    radial-gradient(circle at center, rgba(120,0,80,0.08), transparent 40%),
+    radial-gradient(circle at 20% 40%, rgba(70,0,90,0.07), transparent 35%),
+    radial-gradient(circle at 80% 70%, rgba(90,0,120,0.08), transparent 35%);
+    animation:fog 25s linear infinite;
+}
+
+@keyframes fog{
+    0%{transform:translate(0,0);}
+    50%{transform:translate(-5%, -3%);}
+    100%{transform:translate(0,0);}
+}
+
+/* ✨ ESTRELLAS */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.8;
+    animation:twinkle 4s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+    0%,100%{opacity:0.2;}
+    50%{opacity:1;}
+}
+
+/* 🦇 MURCIÉLAGO FONDO */
+
+.bat-image{
+
+    position:absolute;
+
+    width:220px;
+
+    top:40px;
+
+    opacity:0.12;
+
+    filter:
+    drop-shadow(0 0 20px #b5179e);
+
+    animation:
+    floatBat 6s ease-in-out infinite;
+
+    z-index:1;
+}
+
+@keyframes floatBat{
+
+    0%,100%{
+        transform:
+        translateY(0px)
+        scale(1);
+    }
+
+    50%{
+        transform:
+        translateY(-12px)
+        scale(1.03);
+    }
+}
+
+/* 🦇 MURCIÉLAGOS */
+
+.bat{
+    position:absolute;
+    font-size:25px;
+    opacity:0.18;
+    animation:fly linear infinite;
+}
+
+@keyframes fly{
+    from{
+        transform:translateX(-10vw);
+    }
+    to{
+        transform:translateX(110vw);
+    }
+}
+
+/* ✝️ CRUCES */
+
+.cross{
+    position:absolute;
+    color:white;
+    opacity:0.06;
+    font-size:45px;
+}
+
+.cross1{
+    left:5%;
+    top:10%;
+}
+
+.cross2{
+    right:5%;
+    bottom:10%;
+}
+
+/* 🖤 TARJETA */
+
+.card{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:700px;
+    padding:50px;
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    background:rgba(10,10,10,0.55);
+    backdrop-filter:blur(10px);
+
+    box-shadow:
+    0 0 40px rgba(170,0,255,0.15),
+    inset 0 0 20px rgba(255,255,255,0.03);
+
+    text-align:center;
+    animation:appear 2s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ⛪ TITULO */
+
+h1{
+    font-family:'UnifrakturCook',cursive;
+    font-size:4.5rem;
+    margin-bottom:20px;
+    color:#e2b7ff;
+
+    text-shadow:
+    0 0 10px #c056ff,
+    0 0 30px #7b2cbf,
+    0 0 70px #560bad;
+
+    animation:pulse 4s infinite ease-in-out;
+}
+
+@keyframes pulse{
+    0%,100%{
+        text-shadow:
+        0 0 10px #c056ff,
+        0 0 30px #7b2cbf,
+        0 0 70px #560bad;
+    }
+
+    50%{
+        text-shadow:
+        0 0 20px #ff8cff,
+        0 0 60px #b5179e,
+        0 0 120px #7209b7;
+    }
+}
+
+h1 span{
+    font-size:5rem;
+    color:#ff9de1;
+
+    text-shadow:
+    0 0 15px #ff66c4,
+    0 0 40px #b5179e,
+    0 0 80px #7209b7;
+}
+
+/* 🦇 MURCIÉLAGO TIERNO */
+
+.cute-bat{
+
+    font-size:55px;
+
+    margin-top:-10px;
+    margin-bottom:15px;
+
+    animation:
+    cuteFloat 3s ease-in-out infinite;
+
+    filter:
+    drop-shadow(0 0 12px #ff66c4);
+
+    opacity:0.95;
+}
+
+@keyframes cuteFloat{
+
+    0%,100%{
+        transform:
+        translateY(0px)
+        scale(1);
+    }
+
+    50%{
+        transform:
+        translateY(-8px)
+        scale(1.08);
+    }
+}
+
+/* 💌 MENSAJE */
+
+.message{
+    font-size:1.2rem;
+    line-height:2;
+    color:#dddddd;
+    margin-top:20px;
+}
+
+.highlight{
+    color:#ff9de1;
+}
+
+/* 🕯️ VELAS */
+
+.candle{
+    position:absolute;
+    bottom:40px;
+    width:10px;
+    height:60px;
+    background:#eee;
+    border-radius:4px;
+    z-index:1;
+}
+
+.flame{
+    position:absolute;
+    top:-18px;
+    left:50%;
+    transform:translateX(-50%);
+    width:14px;
+    height:20px;
+
+    background:
+    radial-gradient(circle,#ffd166 0%,#ff8500 70%);
+
+    border-radius:50%;
+    filter:blur(1px);
+
+    animation:flicker .15s infinite;
+}
+
+@keyframes flicker{
+    0%{transform:translateX(-50%) scale(1);}
+    50%{transform:translateX(-48%) scale(1.08);}
+    100%{transform:translateX(-52%) scale(0.96);}
+}
+
+/* ❤️ BOTÓN */
+
+button{
+    margin-top:35px;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+
+    background:
+    linear-gradient(45deg,#6a00f4,#b5179e);
+
+    color:white;
+    font-size:1rem;
+
+    cursor:pointer;
+    transition:0.4s;
+
+    box-shadow:
+    0 0 25px rgba(181,23,158,0.4);
+}
+
+button:hover{
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 40px rgba(255,0,200,0.7);
+}
+
+/* 🖤 POPUP */
+
+.overlay{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,0.75);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:0.5s;
+
+    z-index:999;
+}
+
+.overlay.active{
+    opacity:1;
+    pointer-events:all;
+}
+
+.popup{
+
+    width:90%;
+    max-width:500px;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(30,0,40,0.95),
+        rgba(10,0,20,0.95)
+    );
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    box-shadow:
+    0 0 40px rgba(181,23,158,0.5);
+
+    text-align:center;
+
+    animation:popupAppear .5s ease;
+}
+
+@keyframes popupAppear{
+
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.popup h2{
+
+    font-family:'Cinzel',serif;
+
+    font-size:2rem;
+
+    margin-bottom:20px;
+
+    color:#ffb3ff;
+
+    text-shadow:
+    0 0 15px #ff66c4;
+}
+
+.popup p{
+
+    line-height:2;
+
+    color:#eeeeee;
+
+    font-size:1rem;
+}
+
+/* 📱 RESPONSIVE */
+
+@media(max-width:700px){
+
+    body{
+        padding:20px;
+        overflow:hidden;
+    }
+
+    .card{
+
+        width:100%;
+        max-width:100%;
+
+        padding:25px 18px;
+
+        border-radius:20px;
+    }
+
+    h1{
+        font-size:2.2rem;
+        line-height:1.2;
+    }
+
+    h1 span{
+        font-size:2.7rem;
+    }
+
+    .cute-bat{
+        font-size:42px;
+    }
+
+    .message{
+        font-size:0.95rem;
+        line-height:1.7;
+    }
+
+    button{
+        width:100%;
+        padding:14px;
+        font-size:0.95rem;
+    }
+
+    /* 🖤 POPUP */
+
+    .overlay{
+        padding:15px;
+        align-items:center;
+    }
+
+    .popup{
+
+        width:100%;
+        max-width:100%;
+
+        max-height:85vh;
+
+        overflow-y:auto;
+
+        padding:25px 18px;
+
+        border-radius:20px;
+    }
+
+    .popup h2{
+        font-size:1.5rem;
+    }
+
+    .popup p{
+        font-size:0.92rem;
+        line-height:1.7;
+    }
+
+    .popup-bat img{
+        width:85px;
+    }
+
+    .bat-image{
+        width:120px;
+        top:50px;
+    }
+
+    .candle{
+        display:none;
+    }
+
+    .cross{
+        display:none;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- 🦇 IMAGEN MURCIÉLAGO -->
+<img 
+src="https://upload.wikimedia.org/wikipedia/commons/7/70/Bat_silhouette.svg"
+class="bat-image"
+/>
+
+<!-- 🦇 -->
+<div class="bat" style="top:10%; animation-duration:18s;">🦇</div>
+<div class="bat" style="top:30%; animation-duration:24s;">🦇</div>
+<div class="bat" style="top:60%; animation-duration:20s;">🦇</div>
+
+<!-- ✝️ -->
+<div class="cross cross1">✝</div>
+<div class="cross cross2">✝</div>
+
+<!-- 🕯️ -->
+<div class="candle" style="left:10%;">
+    <div class="flame"></div>
+</div>
+
+<div class="candle" style="right:10%;">
+    <div class="flame"></div>
+</div>
+
+<!-- 🖤 -->
+<div class="card">
+
+   <h1>
+    Feliz Cumpleaños<br>
+    <span>Mayumi 🖤</span>
+   </h1>
+
+   <!-- 🦇 MURCIÉLAGO TIERNO -->
+   <div class="cute-bat">
+        🦇
+   </div>
+
+    <div class="message">
+
+        En un mundo lleno de ruido...<br>
+        tú eres la calma oscura que más quiero.<br><br>
+
+        Tus ojos tienen algo que ninguna estrella puede copiar.<br>
+        Algo profundo... elegante... eterno.<br><br>
+
+        Feliz cumpleaños Mayumi <span class="highlight">babas</span> 🖤<br>
+        Gracias por existir en mi universo.
+    </div>
+
+    <button onclick="abrirCarta()">
+        Abrir mi corazón
+    </button>
+
+</div>
+
+<!-- 🖤 CARTA -->
+<div class="overlay" id="overlay">
+
+    <div class="popup">
+
+        <h2>Para Mayumi 🖤</h2>
+
+        <p>
+            Mi amor...<br><br>
+
+            quiero que tengas un lindo cumpleaños hoy.<br>
+            Te quiero muchísimo y siempre estaré para ti 🖤<br><br>
+
+            Planeé bastantes cosas y quiero que las hagamos juntos.<br>
+            Quiero que te diviertas muchísimo y que este día
+            sea tan especial como tú.<br><br>
+
+            Gracias por existir en mi vida, babas 🖤
+        </p>
+
+        <button onclick="cerrarCarta()">
+            Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ✨ ESTRELLAS */
+
+const stars = document.getElementById("stars");
+
+for(let i=0;i<140;i++){
+
+    const star = document.createElement("div");
+
+    star.classList.add("star");
+
+    star.style.left = Math.random()*100 + "%";
+    star.style.top = Math.random()*100 + "%";
+
+    star.style.animationDuration =
+        (Math.random()*5+2)+"s";
+
+    star.style.opacity = Math.random();
+
+    stars.appendChild(star);
+}
+
+/* 🖤 ABRIR */
+
+function abrirCarta(){
+
+    document
+    .getElementById("overlay")
+    .classList.add("active");
+}
+
+/* 🖤 CERRAR */
+
+function cerrarCarta(){
+
+    document
+    .getElementById("overlay")
+    .classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
